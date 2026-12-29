@@ -1,15 +1,13 @@
+import { serveStatic } from "@hono/bun";
 import { Hono } from "hono";
-import { findExample, insertExample } from "@/db/example";
-
-const exampleMessage = "Hello from SQLite!";
-
-insertExample(exampleMessage);
-console.log(findExample(exampleMessage));
+import { HomePage } from "@/pages/home";
 
 export const app = new Hono();
 
+app.use("/static/*", serveStatic({ root: "./public" }));
+
 app.get("/", (c) => {
-  return c.text("Hello World!");
+  return c.html(<HomePage />);
 });
 
 export default {
