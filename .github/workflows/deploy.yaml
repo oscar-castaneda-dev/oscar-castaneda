@@ -1,0 +1,86 @@
+name: Deploy Hono application
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+
+    env:
+      SERVER_HOST: ${{ secrets.SERVER_HOST }}
+      SERVER_PORT: ${{ secrets.SERVER_PORT }}
+      SERVER_USER: ${{ secrets.SERVER_USER }}
+      SERVER_PATH: ${{ secrets.SERVER_PATH }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Configure SSH
+        env:
+          SERVER_SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          SERVER_KNOWN_HOSTS: ${{ secrets.SERVER_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+
+          printf '%s\n' "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          printf '%s\n' "$SERVER_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Prepare deployment files
+        run: |
+          mkdir -p deployment
+
+          cp -r src public deployment/
+          cp package.json bun.lock tsconfig.json deployment/
+
+      - name: Deploy with rsync
+        run: |
+          rsync \
+            --recursive \
+            --links \
+            --times \
+            --compress \
+            --delete \
+            --human-readable \
+            --itemize-changes \
+            --omit-dir-times \
+            --no-perms \
+            --no-owner \
+            --no-group \
+            --exclude='node_modules/' \
+            --exclude='.env' \
+            -e "ssh -i ~/.ssh/deploy_key -p $SERVER_PORT -o StrictHostKeyChecking=yes" \
+            deployment/ \
+            "$SERVER_USER@$SERVER_HOST:$SERVER_PATH/"
+
+      - name: Install production dependencies
+        run: |
+          ssh \
+            -i ~/.ssh/deploy_key \
+            -p "$SERVER_PORT" \
+            -o StrictHostKeyChecking=yes \
+            "$SERVER_USER@$SERVER_HOST" \
+            "cd '$SERVER_PATH' && /usr/local/bin/bun install --frozen-lockfile --production"
+
+      - name: Restart application
+        run: |
+          ssh \
+            -i ~/.ssh/deploy_key \
+            -p "$SERVER_PORT" \
+            -o StrictHostKeyChecking=yes \
+            "$SERVER_USER@$SERVER_HOST" \
+            "sudo -n /usr/bin/systemctl restart oscarcastaneda.service"
