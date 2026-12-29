@@ -1,0 +1,15 @@
+{
+  "name": "oscar-castaneda",
+  "scripts": {
+    "dev": "bun run --hot src/index.tsx",
+    "verify": "bun fmt --check && bun lint && bun check && bun test"
+  },
+  "dependencies": {
+    "@hono/bun": "^1.0.3",
+    "hono": "^5.0.0"
+  },
+  "devDependencies": {
+    "@hono/cli": "^1.0.0",
+    "@types/bun": "latest"
+  }
+}

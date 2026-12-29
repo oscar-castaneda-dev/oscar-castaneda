@@ -1,0 +1,17 @@
+{
+  "format_on_save": "on",
+  "formatter": {
+    "external": {
+      "command": "bun",
+      "arguments": ["fmt", "--no-script", "--stdin-filepath", "{buffer_path}"]
+    }
+  },
+  "languages": {
+    "TypeScript": {
+      "language_servers": ["!eslint", "..."]
+    },
+    "TSX": {
+      "language_servers": ["!eslint", "..."]
+    }
+  }
+}

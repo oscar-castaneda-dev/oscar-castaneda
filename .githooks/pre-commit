@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+bun lint --staged --fix && bun fmt --staged && bun run verify
