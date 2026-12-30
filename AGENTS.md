@@ -43,7 +43,7 @@ Security rules live in the skills. Load the matching one before writing or revie
 - `interface` for objects and props; `type` only when an interface can't express it.
 - `function` declarations for named functions and components, not arrow functions.
 - One variable per declaration.
-- Import from `src/` with the `@/` alias (e.g. `@/components/layout`); no barrel `index.ts` files.
+- Import from `src/` with the `@/` alias (e.g. `@/components/layout/layout`); no barrel `index.ts` files.
 - Keep existing comments: they are intentional. Short comments that label a section (e.g. `// Static files`) or explain a non-obvious block are welcome; do not comment obvious code.
 
 ## Secrets

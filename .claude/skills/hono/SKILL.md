@@ -11,7 +11,11 @@ description: Use when writing or reviewing Hono routes, middleware, or JSX views
 ## Structure
 
 - `src/index.tsx`: app and routes.
-- `src/components/`: reusable pieces, one per file.
+- `src/components/`: one component per file, in folders by where it is used:
+  - `layout/`: the layout and the pieces shared by every page.
+  - `icons/`: SVG icons.
+  - `home/` and other page folders: pieces used by a single page; create the folder only when needed.
+  - Directly in `components/`: pieces used by two or more pages.
 - `src/pages/`: one page per route, built with the layout and components.
 - `public/static/`: static files by type (`css/`, `fonts/`, `js/`, `img/`).
 

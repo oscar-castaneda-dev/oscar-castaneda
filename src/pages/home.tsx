@@ -1,5 +1,5 @@
-import { Layout } from "@/components/layout";
-import { ProjectList } from "@/components/project-list";
+import { Layout } from "@/components/layout/layout";
+import { ProjectList } from "@/components/home/project-list";
 import { site } from "@/site";
 
 const jsonLd = {
