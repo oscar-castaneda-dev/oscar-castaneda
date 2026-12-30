@@ -1,0 +1,68 @@
+/* Centers content: fluid with side gutters, up to 1400px (87.5rem) */
+.container {
+  --gutter: clamp(1rem, 4vw, 2rem);
+
+  width: min(100% - 2 * var(--gutter), 87.5rem);
+  margin-inline: auto;
+}
+
+/* Font sizes: named in pixels, set in rem so they follow the browser font size */
+.text-12 {
+  font-size: 0.75rem;
+}
+
+.text-14 {
+  font-size: 0.875rem;
+}
+
+.text-16 {
+  font-size: 1rem;
+}
+
+.text-18 {
+  font-size: 1.125rem;
+}
+
+.text-20 {
+  font-size: 1.25rem;
+}
+
+.text-24 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.text-30 {
+  font-size: 1.875rem;
+  line-height: 1.25;
+}
+
+.text-36 {
+  font-size: 2.25rem;
+  line-height: 1.25;
+}
+
+.text-48 {
+  font-size: 3rem;
+  line-height: 1.1;
+}
+
+.text-60 {
+  font-size: 3.75rem;
+  line-height: 1.1;
+}
+
+.text-72 {
+  font-size: 4.5rem;
+  line-height: 1.1;
+}
+
+.text-96 {
+  font-size: 6rem;
+  line-height: 1.1;
+}
+
+/* Borders: solid and in the text color by default */
+.border {
+  border: 1px solid;
+}

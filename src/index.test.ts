@@ -9,11 +9,86 @@ test("GET / responds with 200", async () => {
 
 test.each([
   "/static/css/styles.css",
+  "/static/css/utilities.css",
+  "/static/css/header.css",
+  "/static/css/theme.css",
   "/static/fonts/BebasNeue.woff2",
   "/static/fonts/inter-latin-wght-normal.woff2",
   "/static/js/htmx.min.js",
+  "/static/js/theme.js",
 ])("GET %s responds with 200", async (path) => {
   const response = await app.request(path);
 
   expect(response.status).toBe(200);
+});
+
+test("GET /robots.txt allows crawling and links the sitemap", async () => {
+  const response = await app.request("/robots.txt");
+  const body = await response.text();
+
+  expect(response.status).toBe(200);
+  expect(response.headers.get("Content-Type")).toStartWith("text/plain");
+  expect(body).toContain("Allow: /");
+  expect(body).toContain("Sitemap: https://oscarcastaneda.dev/sitemap.xml");
+});
+
+test("GET /sitemap.xml lists the home page", async () => {
+  const response = await app.request("/sitemap.xml");
+  const body = await response.text();
+
+  expect(response.status).toBe(200);
+  expect(response.headers.get("Content-Type")).toStartWith("application/xml");
+  expect(body).toContain("<loc>https://oscarcastaneda.dev/</loc>");
+});
+
+test("GET / includes canonical and Open Graph metadata", async () => {
+  const response = await app.request("/");
+  const body = await response.text();
+
+  expect(body).toContain(
+    '<link rel="canonical" href="https://oscarcastaneda.dev/"',
+  );
+  expect(body).toContain('<meta property="og:title" content="Oscar Castaneda"');
+  expect(body).toContain(
+    '<meta property="og:url" content="https://oscarcastaneda.dev/"',
+  );
+});
+
+test("GET / includes the share image, favicon and htmx", async () => {
+  const response = await app.request("/");
+  const body = await response.text();
+
+  expect(body).toContain(
+    'content="https://oscarcastaneda.dev/static/img/og.png"',
+  );
+  expect(body).toContain('href="/static/img/favicon.svg"');
+  expect(body).toContain('src="/static/js/htmx.min.js"');
+});
+
+test("GET / includes valid JSON-LD", async () => {
+  const response = await app.request("/");
+  const body = await response.text();
+  const match = body.match(
+    /<script type="application\/ld\+json">(.*?)<\/script>/s,
+  );
+  const data = JSON.parse(match?.[1] ?? "");
+
+  expect(data["@type"]).toBe("WebSite");
+  expect(data.name).toBe("Oscar Castaneda");
+});
+
+test("GET / links the site name to the home page", async () => {
+  const response = await app.request("/");
+  const body = await response.text();
+
+  expect(body).toContain('href="/">Oscar.</a>');
+});
+
+test("GET / includes the theme select", async () => {
+  const response = await app.request("/");
+  const body = await response.text();
+
+  expect(body).toContain('<meta name="color-scheme" content="light dark"');
+  expect(body).toContain('src="/static/js/theme.js"');
+  expect(body).toContain('id="theme-select"');
 });

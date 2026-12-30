@@ -5,7 +5,7 @@ Personal site of Oscar Castaneda.
 ## Stack
 
 - Bun 1.5, Hono 5, htmx 4, SQLite (`bun:sqlite`). No bundler, no ORM.
-- Plain CSS in `public/static/css/`, imported from `styles.css`. No utility classes.
+- Plain CSS in `public/static/css/`, imported from `styles.css`. Custom utility classes live in `utilities.css`; no CSS frameworks such as Tailwind.
 
 ## Skills
 
@@ -25,6 +25,11 @@ Security rules live in the skills. Load the matching one before writing or revie
 ## Principles
 
 - SEO matters: every page passes a unique title and description to the layout.
+- Pass `jsonLd` to the layout only on the home page and articles; generate it for articles from their data, never by hand.
+- Every new page is either public or private; if unclear, ask.
+- Public pages: add the path to `paths` in `src/sitemap.ts`.
+- Private pages: require authentication, send `X-Robots-Tag: noindex`, and never list them in `src/sitemap.ts` or `public/robots.txt`.
+- The login page is not private, but it also sends `noindex` and stays out of the sitemap.
 
 ## Code style
 

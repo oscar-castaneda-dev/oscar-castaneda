@@ -1,0 +1,20 @@
+/* Follows the system theme unless the visitor picks one in the header */
+:root {
+  --color-background: light-dark(#fff, #111);
+  --color-text: light-dark(#111, #f5f5f5);
+
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
