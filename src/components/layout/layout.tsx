@@ -81,9 +81,9 @@ export function Layout({
             />
           )}
         </head>
-        <body class="bg-background text-foreground antialiased">
+        <body class="flex flex-col min-h-svh bg-background text-foreground antialiased">
           <Header />
-          <main>{children}</main>
+          <main class="flex flex-col grow">{children}</main>
           <Footer />
         </body>
       </html>

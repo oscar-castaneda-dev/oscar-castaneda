@@ -22,7 +22,7 @@ export function HomePage() {
       path="/"
       jsonLd={jsonLd}
     >
-      <section class="mx-auto flex min-h-[80svh] max-w-7xl flex-col justify-center px-4 sm:px-8">
+      <section class="mx-auto flex min-h-[80svh] w-full max-w-7xl flex-col justify-center px-4 sm:px-8">
         <h1 class="sr-only">Projects by Oscar Castaneda</h1>
         <ProjectList />
       </section>

@@ -2,6 +2,7 @@ import { serveStatic } from "@hono/bun";
 import { Hono } from "hono";
 import { secureHeaders } from "hono/secure-headers";
 import { cacheStatic } from "@/assets";
+import { FakeProjectPage } from "@/pages/fake-project";
 import { HomePage } from "@/pages/home";
 import { renderSitemap } from "@/sitemap";
 
@@ -40,9 +41,13 @@ app.get("/", (c) => {
   return c.html(<HomePage />);
 });
 
+app.get("/fake-project", (c) => {
+  return c.html(<FakeProjectPage />);
+});
+
 // Server
 export default {
   port: 3000,
-  hostname: "127.0.0.1",
+  hostname: process.env.BIND_HOST ?? "127.0.0.1",
   fetch: app.fetch,
 };

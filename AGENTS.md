@@ -12,6 +12,8 @@ Personal site of Oscar Castaneda.
 - Link CSS, JS and images with `asset()` from `@/assets`; it adds the version that makes long caching safe.
 - Fonts are cached for a year without a version. If a font changes, rename its file.
 - Write class names in full; Tailwind does not detect names built at runtime such as `text-${size}`.
+- Group related classes, and keep every breakpoint and state variant of a property next to its base class, from the default up: `py-8 sm:py-12 font-title uppercase text-5xl/[0.9] sm:text-7xl/[0.9]`, never `py-8 text-5xl uppercase sm:py-12 sm:text-7xl`.
+- Order the groups: layout, spacing, typography, colors and borders, effects. Set font size and line height together (`text-5xl/[0.9]`).
 
 ## Skills
 

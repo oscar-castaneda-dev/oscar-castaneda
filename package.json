@@ -3,6 +3,7 @@
   "scripts": {
     "dev": "bun run --parallel css:watch dev:server",
     "dev:server": "bun run --hot src/index.tsx",
+    "dev:lan": "BIND_HOST=0.0.0.0 bun run dev",
     "css:build": "bunx --bun tailwindcss -i src/styles/app.css -o public/static/css/app.css --minify",
     "css:watch": "bunx --bun tailwindcss -i src/styles/app.css -o public/static/css/app.css --watch=always",
     "start": "bun run src/index.tsx",

@@ -1,38 +1,78 @@
+import { asset } from "@/assets";
+
 interface Project {
   name: string;
-  url?: string;
+  image: string;
+  url: string;
 }
 
 // Dummy data: it will come from the backend
 const projects: Project[] = [
-  { name: "Project One" },
-  { name: "Side Project" },
-  { name: "Open Source Tool" },
-  { name: "Web App" },
-  { name: "Client Website" },
-  { name: "Design Experiment" },
-  { name: "Weekend Build" },
-  { name: "Online Store" },
+  {
+    name: "Project One",
+    image: "/static/img/placeholder.svg",
+    url: "/fake-project",
+  },
+  {
+    name: "Side Project",
+    image: "/static/img/placeholder.svg",
+    url: "/fake-project",
+  },
+  {
+    name: "Open Source Tool",
+    image: "/static/img/placeholder.svg",
+    url: "/fake-project",
+  },
+  {
+    name: "Web App",
+    image: "/static/img/placeholder.svg",
+    url: "/fake-project",
+  },
+  {
+    name: "Client Website",
+    image: "/static/img/placeholder.svg",
+    url: "/fake-project",
+  },
+  {
+    name: "Design Experiment",
+    image: "/static/img/placeholder.svg",
+    url: "/fake-project",
+  },
+  {
+    name: "Weekend Build",
+    image: "/static/img/placeholder.svg",
+    url: "/fake-project",
+  },
+  {
+    name: "Online Store",
+    image: "/static/img/placeholder.svg",
+    url: "/fake-project",
+  },
 ];
 
 export function ProjectList() {
   return (
     <ul
-      class="py-8 font-title text-5xl font-bold leading-[0.9] wrap-break-word uppercase sm:py-12 sm:text-7xl sm:leading-[0.9] lg:text-8xl lg:leading-[0.9]"
+      class="relative py-8 sm:py-12 lg:landscape:pr-104 2xl:landscape:pr-120 font-title font-bold uppercase wrap-break-word text-5xl/[0.9] sm:text-7xl/[0.9] 2xl:text-8xl/[0.9]"
       role="list"
     >
       {projects.map((project) => (
-        <li>
-          {project.url ? (
-            <a
-              class="underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-foreground"
-              href={project.url}
-            >
-              {project.name}
-            </a>
-          ) : (
-            project.name
-          )}
+        <li class="group w-fit" tabindex={-1}>
+          <a
+            class="underline-offset-4 decoration-[0.055em] hover:underline focus-visible:outline-2 focus-visible:outline-foreground"
+            href={project.url}
+          >
+            {project.name}
+          </a>
+          <img
+            class="hidden lg:landscape:block absolute group-[:hover]:z-10 top-1/2 right-0 -translate-y-1/2 w-96 2xl:w-md aspect-3/4 object-cover pointer-events-none invisible group-[:hover]:visible group-has-focus-visible:visible pointer-coarse:group-focus-within:visible opacity-0 group-[:hover]:opacity-100 group-has-focus-visible:opacity-100 pointer-coarse:group-focus-within:opacity-100 transition-[opacity,visibility] duration-200"
+            src={asset(project.image)}
+            alt=""
+            width="1200"
+            height="1200"
+            loading="lazy"
+            fetchpriority="low"
+          />
         </li>
       ))}
     </ul>
