@@ -21,7 +21,7 @@ export function HomePage() {
       path="/"
       jsonLd={jsonLd}
     >
-      <section class="container">
+      <section class="mx-auto max-w-7xl px-4 sm:px-8">
         <p></p>
       </section>
     </Layout>

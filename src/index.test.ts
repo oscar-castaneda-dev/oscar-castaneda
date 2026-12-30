@@ -9,10 +9,6 @@ test("GET / responds with 200", async () => {
 
 test.each([
   "/static/css/app.css",
-  "/static/css/styles.css",
-  "/static/css/utilities.css",
-  "/static/css/header.css",
-  "/static/css/theme.css",
   "/static/fonts/BebasNeue.woff2",
   "/static/fonts/inter-latin-wght-normal.woff2",
   "/static/js/htmx.min.js",

@@ -61,7 +61,7 @@ export function Layout({
             type="font/woff2"
             crossorigin="anonymous"
           />
-          <link rel="stylesheet" href="/static/css/styles.css" />
+          <link rel="stylesheet" href="/static/css/app.css" />
           <script src="/static/js/htmx.min.js" defer></script>
           {/* JSON-LD: structured data that describes the page to search engines */}
           {jsonLd && (
@@ -73,7 +73,7 @@ export function Layout({
             />
           )}
         </head>
-        <body>
+        <body class="bg-background text-foreground antialiased">
           <Header />
           <main>{children}</main>
           <Footer />
