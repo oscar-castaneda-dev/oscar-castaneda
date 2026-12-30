@@ -84,11 +84,15 @@ test("GET / links the site name to the home page", async () => {
   expect(body).toContain('href="/">Oscar.</a>');
 });
 
-test("GET / includes the theme select", async () => {
+test("GET / includes the theme switcher", async () => {
   const response = await app.request("/");
   const body = await response.text();
 
   expect(body).toContain('<meta name="color-scheme" content="light dark"');
   expect(body).toContain('src="/static/js/theme.js"');
-  expect(body).toContain('id="theme-select"');
+  expect(body).toContain('id="theme-switcher"');
+
+  for (const theme of ["system", "light", "dark"]) {
+    expect(body).toContain(`name="theme" value="${theme}"`);
+  }
 });

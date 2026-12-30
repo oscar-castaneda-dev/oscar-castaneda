@@ -1,4 +1,4 @@
-import { ThemeSelect } from "@/components/theme-select";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 
 export function Header() {
   return (
@@ -7,7 +7,7 @@ export function Header() {
         <a class="site-name text-24" href="/">
           Oscar.
         </a>
-        <ThemeSelect />
+        <ThemeSwitcher />
       </div>
     </header>
   );

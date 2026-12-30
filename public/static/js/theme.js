@@ -23,13 +23,13 @@ function saveTheme(theme) {
 
 function applyTheme(theme) {
   const meta = document.querySelector('meta[name="color-scheme"]');
-  const select = document.querySelector("#theme-select");
+  const switcher = document.querySelector("#theme-switcher");
 
   meta.content = theme === "system" ? "light dark" : theme;
 
-  if (select) {
-    select.value = theme;
-    select.hidden = false;
+  if (switcher) {
+    switcher.querySelector(`input[value="${theme}"]`).checked = true;
+    switcher.hidden = false;
   }
 }
 
@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 document.addEventListener("change", (event) => {
-  if (event.target.id === "theme-select") {
+  if (event.target.matches("#theme-switcher input")) {
     saveTheme(event.target.value);
     applyTheme(event.target.value);
   }

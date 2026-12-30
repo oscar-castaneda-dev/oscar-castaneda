@@ -1,5 +1,6 @@
 import { html } from "hono/html";
 import type { Child } from "hono/jsx";
+import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { site } from "@/site";
 
@@ -20,7 +21,6 @@ export function Layout({
   jsonLd,
   children,
 }: LayoutProps) {
-  const year = String(new Date().getFullYear());
   const url = new URL(path, site.url).href;
   const imageUrl = new URL(image, site.url).href;
 
@@ -76,7 +76,7 @@ export function Layout({
         <body>
           <Header />
           <main>{children}</main>
-          <footer class="container">{year}</footer>
+          <Footer />
         </body>
       </html>
     </>
