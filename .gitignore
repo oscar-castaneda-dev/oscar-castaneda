@@ -6,3 +6,6 @@ node_modules/
 
 # database
 app.db*
+
+# generated css
+public/static/css/app.css

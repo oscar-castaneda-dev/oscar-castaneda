@@ -8,6 +8,7 @@ test("GET / responds with 200", async () => {
 });
 
 test.each([
+  "/static/css/app.css",
   "/static/css/styles.css",
   "/static/css/utilities.css",
   "/static/css/header.css",

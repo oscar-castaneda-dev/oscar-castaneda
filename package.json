@@ -1,9 +1,12 @@
 {
   "name": "oscar-castaneda",
   "scripts": {
-    "dev": "bun run --hot src/index.tsx",
+    "dev": "bun run --parallel css:watch dev:server",
+    "dev:server": "bun run --hot src/index.tsx",
+    "css:build": "bunx --bun tailwindcss -i src/styles/app.css -o public/static/css/app.css --minify",
+    "css:watch": "bunx --bun tailwindcss -i src/styles/app.css -o public/static/css/app.css --watch=always",
     "start": "bun run src/index.tsx",
-    "verify": "bun fmt --check && bun lint && bun check && bun test"
+    "verify": "bun run css:build && bun fmt --check && bun lint && bun check && bun test"
   },
   "dependencies": {
     "@hono/bun": "^1.0.3",
@@ -11,6 +14,8 @@
   },
   "devDependencies": {
     "@hono/cli": "^1.0.0",
-    "@types/bun": "latest"
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/bun": "latest",
+    "tailwindcss": "^4.3.5"
   }
 }
