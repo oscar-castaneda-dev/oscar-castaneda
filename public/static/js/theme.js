@@ -33,6 +33,18 @@ function applyTheme(theme) {
   }
 }
 
+function transitionTheme(theme) {
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!document.startViewTransition || reducedMotion) {
+    applyTheme(theme);
+    return;
+  }
+
+  const transition = document.startViewTransition(() => applyTheme(theme));
+  transition.ready.catch(() => {});
+}
+
 applyTheme(readTheme());
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -42,7 +54,7 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener("change", (event) => {
   if (event.target.matches("#theme-switcher input")) {
     saveTheme(event.target.value);
-    applyTheme(event.target.value);
+    transitionTheme(event.target.value);
   }
 });
 
