@@ -58,8 +58,8 @@ test("GET / includes the share image, favicon and htmx", async () => {
   expect(body).toContain(
     'content="https://oscarcastaneda.dev/static/img/og.png"',
   );
-  expect(body).toContain('href="/static/img/favicon.svg"');
-  expect(body).toContain('src="/static/js/htmx.min.js"');
+  expect(body).toContain('href="/static/img/favicon.svg?v=');
+  expect(body).toContain('src="/static/js/htmx.min.js?v=');
 });
 
 test("GET / includes valid JSON-LD", async () => {
@@ -86,10 +86,41 @@ test("GET / includes the theme switcher", async () => {
   const body = await response.text();
 
   expect(body).toContain('<meta name="color-scheme" content="light dark"');
-  expect(body).toContain('src="/static/js/theme.js"');
+  expect(body).toContain('src="/static/js/theme.js?v=');
   expect(body).toContain('id="theme-switcher"');
 
   for (const theme of ["system", "light", "dark"]) {
     expect(body).toContain(`name="theme" value="${theme}"`);
   }
+});
+
+test("GET / links a versioned stylesheet that is cached for a year", async () => {
+  const page = await app.request("/");
+  const body = await page.text();
+  const url = body.match(/\/static\/css\/app\.css\?v=[a-z0-9]+/)?.[0] ?? "";
+  const response = await app.request(url);
+
+  expect(url).not.toBe("");
+  expect(response.status).toBe(200);
+  expect(response.headers.get("Cache-Control")).toBe(
+    "public, max-age=31536000, immutable",
+  );
+});
+
+test.each([
+  ["/static/fonts/BebasNeue.woff2", "public, max-age=31536000, immutable"],
+  ["/static/img/og.png", "public, max-age=3600"],
+  ["/static/css/missing.css?v=1", null],
+])("GET %s sends Cache-Control %p", async (path, expected) => {
+  const response = await app.request(path);
+
+  expect(response.headers.get("Cache-Control")).toBe(expected);
+});
+
+test("GET / sends a Content Security Policy", async () => {
+  const response = await app.request("/");
+
+  expect(response.headers.get("Content-Security-Policy")).toBe(
+    "default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  );
 });

@@ -1,12 +1,32 @@
 import { serveStatic } from "@hono/bun";
 import { Hono } from "hono";
+import { secureHeaders } from "hono/secure-headers";
+import { cacheStatic } from "@/assets";
 import { HomePage } from "@/pages/home";
 import { renderSitemap } from "@/sitemap";
 
 export const app = new Hono();
 
+// Security headers: the browser only loads scripts, styles, images and fonts from this domain
+app.use(
+  secureHeaders({
+    contentSecurityPolicy: {
+      defaultSrc: ["'self'"],
+      objectSrc: ["'none'"],
+      baseUri: ["'none'"],
+      formAction: ["'self'"],
+      frameAncestors: ["'none'"],
+    },
+    xFrameOptions: "DENY",
+    crossOriginResourcePolicy: false,
+    referrerPolicy: false,
+    strictTransportSecurity: false,
+    xContentTypeOptions: false,
+  }),
+);
+
 // Static files
-app.use("/static/*", serveStatic({ root: "./public" }));
+app.use("/static/*", cacheStatic, serveStatic({ root: "./public" }));
 
 // SEO
 app.get("/robots.txt", serveStatic({ path: "./public/robots.txt" }));

@@ -9,6 +9,8 @@ Personal site of Oscar Castaneda.
 - Style with Tailwind's own classes in the components. Do not write custom classes or `@utility`.
 - Fonts, colors and the theme rule live in `src/styles/app.css`. Add new design tokens there, in `@theme`.
 - `public/static/css/app.css` is generated and ignored by git. Never edit it.
+- Link CSS, JS and images with `asset()` from `@/assets`; it adds the version that makes long caching safe.
+- Fonts are cached for a year without a version. If a font changes, rename its file.
 - Write class names in full; Tailwind does not detect names built at runtime such as `text-${size}`.
 
 ## Skills
@@ -42,7 +44,7 @@ Security rules live in the skills. Load the matching one before writing or revie
 - `function` declarations for named functions and components, not arrow functions.
 - One variable per declaration.
 - Import from `src/` with the `@/` alias (e.g. `@/components/layout`); no barrel `index.ts` files.
-- No comments unless asked, except the `/* sql */` prefix.
+- Keep existing comments: they are intentional. Short comments that label a section (e.g. `// Static files`) or explain a non-obvious block are welcome; do not comment obvious code.
 
 ## Secrets
 

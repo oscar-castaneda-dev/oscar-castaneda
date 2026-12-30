@@ -9,3 +9,6 @@ app.db*
 
 # generated css
 public/static/css/app.css
+
+# macos
+.DS_Store

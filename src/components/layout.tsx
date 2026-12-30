@@ -1,5 +1,6 @@
 import { html } from "hono/html";
 import type { Child } from "hono/jsx";
+import { asset } from "@/assets";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { site } from "@/site";
@@ -33,7 +34,7 @@ export function Layout({
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           {/* Theme: runs before the first paint to avoid a flash of the wrong colors */}
           <meta name="color-scheme" content="light dark" />
-          <script src="/static/js/theme.js"></script>
+          <script src={asset("/static/js/theme.js")}></script>
           <title>{title}</title>
           <meta name="description" content={description} />
           <link rel="canonical" href={url} />
@@ -51,7 +52,7 @@ export function Layout({
           <meta name="twitter:card" content="summary_large_image" />
           <link
             rel="icon"
-            href="/static/img/favicon.svg"
+            href={asset("/static/img/favicon.svg")}
             type="image/svg+xml"
           />
           <link
@@ -61,8 +62,8 @@ export function Layout({
             type="font/woff2"
             crossorigin="anonymous"
           />
-          <link rel="stylesheet" href="/static/css/app.css" />
-          <script src="/static/js/htmx.min.js" defer></script>
+          <link rel="stylesheet" href={asset("/static/css/app.css")} />
+          <script src={asset("/static/js/htmx.min.js")} defer></script>
           {/* JSON-LD: structured data that describes the page to search engines */}
           {jsonLd && (
             <script
