@@ -1,1 +1,39 @@
 @import "tailwindcss" source("../");
+
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("/static/fonts/BebasNeue.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/static/fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-title: "Bebas Neue", Impact, sans-serif;
+
+  --color-background: light-dark(#fff, #111);
+  --color-foreground: light-dark(#111, #f5f5f5);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+
+    &:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    &:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+  }
+}
