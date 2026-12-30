@@ -5,6 +5,7 @@ Personal site of Oscar Castaneda.
 ## Stack
 
 - Bun 1.5, Hono 5, htmx 4, Tailwind CSS 4, SQLite (`bun:sqlite`). No bundler, no ORM.
+- The Bun version is pinned in `.bun-version`; GitHub Actions reads it and warns if the server differs.
 - Style with Tailwind's own classes in the components. Do not write custom classes or `@utility`.
 - Fonts, colors and the theme rule live in `src/styles/app.css`. Add new design tokens there, in `@theme`.
 - `public/static/css/app.css` is generated and ignored by git. Never edit it.
