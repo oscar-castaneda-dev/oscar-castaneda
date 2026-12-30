@@ -4,8 +4,11 @@ Personal site of Oscar Castaneda.
 
 ## Stack
 
-- Bun 1.5, Hono 5, htmx 4, SQLite (`bun:sqlite`). No bundler, no ORM.
-- Plain CSS in `public/static/css/`, imported from `styles.css`. Custom utility classes live in `utilities.css`; no CSS frameworks such as Tailwind.
+- Bun 1.5, Hono 5, htmx 4, Tailwind CSS 4, SQLite (`bun:sqlite`). No bundler, no ORM.
+- Style with Tailwind's own classes in the components. Do not write custom classes or `@utility`.
+- Fonts, colors and the theme rule live in `src/styles/app.css`. Add new design tokens there, in `@theme`.
+- `public/static/css/app.css` is generated and ignored by git. Never edit it.
+- Write class names in full; Tailwind does not detect names built at runtime such as `text-${size}`.
 
 ## Skills
 
@@ -46,8 +49,9 @@ Security rules live in the skills. Load the matching one before writing or revie
 
 ## Commands
 
-- Dev: `bun run dev`
+- Dev: `bun run dev` (server and CSS watch)
+- Build CSS: `bun run css:build`
 - Format: `bun fmt`
-- Verify: `bun run verify` (format, lint, types and tests)
+- Verify: `bun run verify` (CSS build, format, lint, types and tests)
 
 Run `bun run verify` before calling a task done. Never skip the pre-commit hook with `--no-verify`.
