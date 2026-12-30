@@ -62,6 +62,13 @@ export function Layout({
             type="font/woff2"
             crossorigin="anonymous"
           />
+          <link
+            rel="preload"
+            href="/static/fonts/BebasNeue.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin="anonymous"
+          />
           <link rel="stylesheet" href={asset("/static/css/app.css")} />
           <script src={asset("/static/js/htmx.min.js")} defer></script>
           {/* JSON-LD: structured data that describes the page to search engines */}
