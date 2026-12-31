@@ -15,7 +15,9 @@ description: Use when writing or reviewing Hono routes, middleware, or JSX views
   - `layout/`: the layout and the pieces shared by every page.
   - `icons/`: SVG icons.
   - `home/` and other page folders: pieces used by a single page; create the folder only when needed.
-  - Directly in `components/`: pieces used by two or more pages.
+  - `buttons/`: buttons and links styled as buttons.
+  - Other reusable pieces: a folder named after what they are, in plural. Never a catch-all such as `ui/`, `common/` or `shared/`.
+  - Never leave components directly in `components/`.
 - `src/pages/`: one page per route, built with the layout and components.
 - `public/static/`: static files by type (`css/`, `fonts/`, `js/`, `img/`).
 

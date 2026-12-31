@@ -1,14 +1,13 @@
-import { asset } from "@/assets";
+import { ButtonLink } from "@/components/buttons/button-link";
+import { ZoomableImage } from "@/components/images/zoomable-image";
 import { Layout } from "@/components/layout/layout";
 
-// Dummy data: it will come from the backend
 const images = [
   "/static/img/placeholder.svg",
   "/static/img/placeholder.svg",
   "/static/img/placeholder.svg",
 ];
 
-// Dummy page: it will come from the backend
 export function FakeProjectPage() {
   return (
     <Layout
@@ -16,7 +15,7 @@ export function FakeProjectPage() {
       description="A placeholder project by Oscar Castaneda."
       path="/fake-project"
     >
-      <article class="grid lg:grid-cols-2 items-end gap-8 lg:gap-12 mx-auto w-full max-w-7xl px-4 sm:px-8 pt-2 pb-8">
+      <article class="grid lg:grid-cols-2 items-end xl:items-start gap-8 lg:gap-12 mx-auto xl:my-auto w-full max-w-7xl px-4 sm:px-8 pt-2 pb-8">
         <div class="lg:sticky lg:bottom-8 space-y-6">
           <h1 class="font-title font-bold uppercase wrap-break-word text-6xl/[0.9] sm:text-7xl/[0.9] lg:text-8xl/[0.9] 2xl:text-9xl/[0.9]">
             Fake Project
@@ -37,24 +36,19 @@ export function FakeProjectPage() {
                 <dd>2026</dd>
               </div>
             </dl>
-            <a
-              class="inline-block px-6 py-3 font-medium text-base/normal rounded-full bg-foreground text-background underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-              href="https://example.com"
-            >
+            <ButtonLink href="https://google.com" target="_blank">
               Visit website
-            </a>
+            </ButtonLink>
           </div>
         </div>
-        <div class="grid gap-4 sm:gap-8">
+        <div class="grid xl:grid-cols-2 gap-4 sm:gap-8 xl:gap-4">
           {images.map((image, index) => (
-            <img
-              class="w-full aspect-square sm:aspect-4/3 lg:aspect-square object-cover"
-              src={asset(image)}
-              alt=""
-              width="1200"
-              height="1200"
-              loading={index === 0 ? "eager" : "lazy"}
-              fetchpriority={index === 0 ? "high" : "auto"}
+            <ZoomableImage
+              id={`image-${index + 1}`}
+              class="xl:nth-[3n+1]:col-span-2 w-full aspect-square sm:aspect-4/3 lg:aspect-square xl:nth-[3n+1]:aspect-4/3"
+              src={image}
+              alt={`Fake Project image ${index + 1}`}
+              priority={index === 0}
             />
           ))}
         </div>

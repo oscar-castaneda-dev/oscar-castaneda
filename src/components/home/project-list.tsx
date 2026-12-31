@@ -57,7 +57,7 @@ export function ProjectList() {
       role="list"
     >
       {projects.map((project) => (
-        <li class="group w-fit" tabindex={-1}>
+        <li class="group w-fit">
           <a
             class="underline-offset-4 decoration-[0.055em] hover:underline focus-visible:outline-2 focus-visible:outline-foreground"
             href={project.url}
@@ -65,7 +65,7 @@ export function ProjectList() {
             {project.name}
           </a>
           <img
-            class="hidden lg:landscape:block absolute group-[:hover]:z-10 top-1/2 right-0 -translate-y-1/2 w-96 2xl:w-md aspect-3/4 object-cover pointer-events-none invisible group-[:hover]:visible group-has-focus-visible:visible pointer-coarse:group-focus-within:visible opacity-0 group-[:hover]:opacity-100 group-has-focus-visible:opacity-100 pointer-coarse:group-focus-within:opacity-100 transition-[opacity,visibility] duration-200"
+            class="hidden lg:landscape:block absolute group-hover:z-10 top-1/2 right-0 -translate-y-1/2 w-96 2xl:w-md aspect-3/4 object-cover pointer-events-none invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-[opacity,visibility] duration-200"
             src={asset(project.image)}
             alt=""
             width="1200"
