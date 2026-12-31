@@ -20,7 +20,7 @@ export function Footer() {
           <span aria-hidden="true">·</span>
           <a
             class="underline-offset-4 hover:underline"
-            href="https://x.com/iamoscar"
+            href="https://x.com/OscarCastaDev"
             target="_blank"
           >
             X
