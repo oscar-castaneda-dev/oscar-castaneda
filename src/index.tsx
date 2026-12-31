@@ -2,6 +2,7 @@ import { serveStatic } from "@hono/bun";
 import { Hono } from "hono";
 import { secureHeaders } from "hono/secure-headers";
 import { cacheStatic } from "@/assets";
+import { AboutPage } from "@/pages/about";
 import { FakeProjectPage } from "@/pages/fake-project";
 import { HomePage } from "@/pages/home";
 import { renderSitemap } from "@/sitemap";
@@ -39,6 +40,10 @@ app.get("/sitemap.xml", (c) => {
 // Pages
 app.get("/", (c) => {
   return c.html(<HomePage />);
+});
+
+app.get("/about", (c) => {
+  return c.html(<AboutPage />);
 });
 
 app.get("/fake-project", (c) => {

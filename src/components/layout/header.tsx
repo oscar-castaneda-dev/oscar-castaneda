@@ -10,7 +10,14 @@ export function Header() {
         >
           Oscar.
         </a>
-        <ThemeSwitcher />
+        <div class="flex items-center gap-4 sm:gap-6">
+          <nav aria-label="Main">
+            <a class="underline-offset-4 hover:underline" href="/about">
+              /about
+            </a>
+          </nav>
+          <ThemeSwitcher />
+        </div>
       </div>
     </header>
   );

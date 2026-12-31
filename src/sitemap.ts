@@ -1,6 +1,6 @@
 import { site } from "@/site";
 
-const paths = ["/"];
+const paths = ["/", "/about"];
 
 function escapeXml(value: string) {
   return value

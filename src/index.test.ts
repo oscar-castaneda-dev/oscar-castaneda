@@ -7,6 +7,14 @@ test("GET / responds with 200", async () => {
   expect(response.status).toBe(200);
 });
 
+test("GET /about responds with its title", async () => {
+  const response = await app.request("/about");
+  const body = await response.text();
+
+  expect(response.status).toBe(200);
+  expect(body).toContain("<title>About | Oscar Castaneda</title>");
+});
+
 test.each([
   "/static/css/app.css",
   "/static/fonts/BebasNeue.woff2",
@@ -29,13 +37,14 @@ test("GET /robots.txt allows crawling and links the sitemap", async () => {
   expect(body).toContain("Sitemap: https://oscarcastaneda.dev/sitemap.xml");
 });
 
-test("GET /sitemap.xml lists the home page", async () => {
+test("GET /sitemap.xml lists the public pages", async () => {
   const response = await app.request("/sitemap.xml");
   const body = await response.text();
 
   expect(response.status).toBe(200);
   expect(response.headers.get("Content-Type")).toStartWith("application/xml");
   expect(body).toContain("<loc>https://oscarcastaneda.dev/</loc>");
+  expect(body).toContain("<loc>https://oscarcastaneda.dev/about</loc>");
 });
 
 test("GET / includes canonical and Open Graph metadata", async () => {

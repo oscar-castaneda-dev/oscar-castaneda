@@ -2,6 +2,7 @@ import { asset } from "@/assets";
 
 interface Project {
   name: string;
+  category: string;
   image: string;
   url: string;
 }
@@ -10,41 +11,49 @@ interface Project {
 const projects: Project[] = [
   {
     name: "Project One",
+    category: "Machine Learning",
     image: "/static/img/placeholder.svg",
     url: "/fake-project",
   },
   {
     name: "Side Project",
+    category: "RAG",
     image: "/static/img/placeholder.svg",
     url: "/fake-project",
   },
   {
     name: "Open Source Tool",
+    category: "MCP Server",
     image: "/static/img/placeholder.svg",
     url: "/fake-project",
   },
   {
     name: "Web App",
+    category: "AI Agents",
     image: "/static/img/placeholder.svg",
     url: "/fake-project",
   },
   {
     name: "Client Website",
+    category: "Data Cleaning",
     image: "/static/img/placeholder.svg",
     url: "/fake-project",
   },
   {
     name: "Design Experiment",
+    category: "Computer Vision",
     image: "/static/img/placeholder.svg",
     url: "/fake-project",
   },
   {
     name: "Weekend Build",
+    category: "Fine-tuning",
     image: "/static/img/placeholder.svg",
     url: "/fake-project",
   },
   {
     name: "Online Store",
+    category: "Recommendation Systems",
     image: "/static/img/placeholder.svg",
     url: "/fake-project",
   },
@@ -64,6 +73,10 @@ export function ProjectList() {
           >
             {project.name}
           </a>
+          {/* Zero width: the category never widens the hover area of the project */}
+          <span class="hidden sm:inline-block w-0 indent-4 font-sans font-normal normal-case whitespace-nowrap text-base/none text-foreground/65 pointer-events-none">
+            {project.category}
+          </span>
           <img
             class="hidden lg:landscape:block absolute group-hover:z-10 top-1/2 right-0 -translate-y-1/2 w-96 2xl:w-md aspect-3/4 object-cover pointer-events-none invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-[opacity,visibility] duration-200"
             src={asset(project.image)}
