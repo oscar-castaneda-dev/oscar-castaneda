@@ -12,7 +12,7 @@ export function AboutPage() {
           About
         </h1>
         <p class="font-title font-bold uppercase text-pretty text-4xl/[0.95] sm:text-5xl/[0.95] lg:text-6xl/[0.95]">
-          <span class="text-foreground/50">
+          <span class="text-muted">
             A placeholder introduction about who I am, what I do and how I got
             here. No project is too small, no idea too big.
           </span>{" "}

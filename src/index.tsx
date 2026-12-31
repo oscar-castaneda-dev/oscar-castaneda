@@ -5,6 +5,7 @@ import { cacheStatic } from "@/assets";
 import { AboutPage } from "@/pages/about";
 import { FakeProjectPage } from "@/pages/fake-project";
 import { HomePage } from "@/pages/home";
+import { NotFoundPage } from "@/pages/not-found";
 import { renderSitemap } from "@/sitemap";
 
 export const app = new Hono();
@@ -48,6 +49,11 @@ app.get("/about", (c) => {
 
 app.get("/fake-project", (c) => {
   return c.html(<FakeProjectPage />);
+});
+
+// Not found
+app.notFound((c) => {
+  return c.html(<NotFoundPage />, 404);
 });
 
 // Server

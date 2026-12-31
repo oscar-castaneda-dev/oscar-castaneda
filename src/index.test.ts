@@ -15,6 +15,17 @@ test("GET /about responds with its title", async () => {
   expect(body).toContain("<title>About | Oscar Castaneda</title>");
 });
 
+test("GET an unknown path responds with the 404 page", async () => {
+  const response = await app.request("/missing");
+  const body = await response.text();
+
+  expect(response.status).toBe(404);
+  expect(response.headers.get("Content-Type")).toStartWith("text/html");
+  expect(body).toContain("<title>Page not found | Oscar Castaneda</title>");
+  expect(body).not.toContain('rel="canonical"');
+  expect(body).not.toContain('property="og:url"');
+});
+
 test.each([
   "/static/css/app.css",
   "/static/fonts/BebasNeue.woff2",

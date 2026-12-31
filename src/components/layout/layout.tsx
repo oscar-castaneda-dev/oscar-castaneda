@@ -8,7 +8,8 @@ import { site } from "@/site";
 interface LayoutProps {
   title: string;
   description: string;
-  path: string;
+  /** Omit it on pages without a URL of their own, such as the 404. */
+  path?: string;
   image?: string;
   jsonLd?: object;
   children: Child;
@@ -22,7 +23,7 @@ export function Layout({
   jsonLd,
   children,
 }: LayoutProps) {
-  const url = new URL(path, site.url).href;
+  const url = path && new URL(path, site.url).href;
   const imageUrl = new URL(image, site.url).href;
 
   return (
@@ -37,14 +38,14 @@ export function Layout({
           <script src={asset("/static/js/theme.js")}></script>
           <title>{title}</title>
           <meta name="description" content={description} />
-          <link rel="canonical" href={url} />
+          {url && <link rel="canonical" href={url} />}
           {/* Open Graph: link preview when the page is shared on social apps */}
           <meta property="og:type" content="website" />
           <meta property="og:site_name" content={site.name} />
           <meta property="og:locale" content={site.locale} />
           <meta property="og:title" content={title} />
           <meta property="og:description" content={description} />
-          <meta property="og:url" content={url} />
+          {url && <meta property="og:url" content={url} />}
           <meta property="og:image" content={imageUrl} />
           <meta property="og:image:width" content="1200" />
           <meta property="og:image:height" content="630" />
